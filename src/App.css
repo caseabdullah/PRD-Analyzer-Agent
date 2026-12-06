@@ -1,0 +1,458 @@
+@import url('https://fonts.googleapis.com/css2?family=Irish+Grover&family=Outfit:wght@100..900&display=swap');
+
+/* ==============================
+   THEME VARIABLES
+============================== */
+
+:root {
+  --bg: #050505;
+  --card: #111111;
+  --card-hover: #181818;
+
+  --ink: #E0FF22;
+  --muted: #8E8E93;
+
+  --text: #F5F5F5;
+  --line: #292929;
+
+  --green-bg: #14200B;
+  --green-ink: #C8FF00;
+
+  --yellow-bg: #29220A;
+  --yellow-ink: #FFD966;
+
+  --orange-bg: #2B190D;
+  --orange-ink: #FFAD70;
+
+  --red-bg: #2B1012;
+  --red-ink: #FF737D;
+
+  --gray-bg: #202020;
+  --gray-ink: #AFAFAF;
+}
+
+/* ==============================
+   GLOBAL
+============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Outfit", sans-serif;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 24px 70px;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.top {
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+.top h1 {
+  color: var(--ink);
+  font-family: "Irish Grover", system-ui;
+  font-size: 42px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.top p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ==============================
+   CARDS
+============================== */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 22px;
+  transition: border-color 0.2s ease;
+}
+
+.card:hover {
+  border-color: #414141;
+}
+
+h2 {
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+h3 {
+  color: var(--ink);
+  font-size: 13px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+/* ==============================
+   UPLOAD SECTION
+============================== */
+
+.upload {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.drop {
+  flex: 1 1 280px;
+  display: block;
+  border: 1.5px dashed #626262;
+  border-radius: 10px;
+  padding: 17px;
+  cursor: pointer;
+  color: var(--muted);
+  background: #0B0B0B;
+  transition: 0.2s ease;
+}
+
+.drop:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: #15170B;
+}
+
+.drop input {
+  display: none;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 13px 23px;
+  background: var(--ink);
+  color: #050505;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 10px 17px;
+}
+
+button.secondary:hover {
+  background: var(--ink);
+  color: #050505;
+}
+
+/* ==============================
+   LOADING & ERROR
+============================== */
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--muted);
+}
+
+.error {
+  padding: 20px;
+  background: var(--red-bg);
+  color: var(--red-ink);
+  border: 1px solid var(--red-ink);
+  font-weight: 600;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #333;
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==============================
+   SUMMARY SECTION
+============================== */
+
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 13px;
+  margin-bottom: 24px;
+}
+
+.stat {
+  background: #191919;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 16px;
+}
+
+.stat .label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 8px;
+}
+
+.stat strong {
+  font-size: 19px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.stat.big {
+  border-color: var(--ink);
+  background: #171B09;
+}
+
+.stat.big strong {
+  color: var(--ink);
+  font-size: 27px;
+}
+
+.three {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.three > div {
+  background: #191919;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 17px;
+}
+
+.three ul {
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.three li {
+  padding-left: 3px;
+  margin-bottom: 5px;
+}
+
+/* ==============================
+   TABLES
+============================== */
+
+.scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+th {
+  background: #202020;
+  color: var(--ink);
+  text-align: left;
+  padding: 13px 12px;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 12px;
+  vertical-align: top;
+  min-width: 100px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+td.id {
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+td.rate {
+  font-weight: 700;
+  text-align: center;
+}
+
+tbody tr {
+  background: #111111;
+  transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+  background: #1B1B1B;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ==============================
+   STATUS COLORS
+============================== */
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* GOOD */
+
+.r-good,
+.r-excellent,
+.r-ready-for-development {
+  background: var(--green-bg);
+  color: var(--green-ink);
+}
+
+/* MODERATE */
+
+.r-moderate,
+.r-minor,
+.r-needs-improvement {
+  background: var(--yellow-bg);
+  color: var(--yellow-ink);
+}
+
+/* MAJOR */
+
+.r-major {
+  background: var(--orange-bg);
+  color: var(--orange-ink);
+}
+
+/* POOR */
+
+.r-poor,
+.r-very-poor,
+.r-unreliable,
+.r-critical,
+.r-not-ready-for-development {
+  background: var(--red-bg);
+  color: var(--red-ink);
+}
+
+/* INSUFFICIENT INFORMATION */
+
+.r-insufficient-information {
+  background: var(--gray-bg);
+  color: var(--gray-ink);
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+  .page {
+    padding: 25px 14px 45px;
+  }
+
+  .top h1 {
+    font-size: 32px;
+  }
+
+  .card {
+    padding: 17px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .three {
+    grid-template-columns: 1fr;
+  }
+
+  .row-between {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .top h1 {
+    font-size: 28px;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  button.secondary {
+    width: auto;
+  }
+}

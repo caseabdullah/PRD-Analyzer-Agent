@@ -1,0 +1,213 @@
+{
+  "type": "object",
+  "properties": {
+    "document_name": {
+      "type": "string"
+    },
+    "total_requirements": {
+      "type": "number"
+    },
+    "total_defects": {
+      "type": "number"
+    },
+    "requirement_inspection": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement_id": {
+            "type": "string"
+          },
+          "completeness": {
+            "type": "string"
+          },
+          "clarity": {
+            "type": "string"
+          },
+          "unambiguity": {
+            "type": "string"
+          },
+          "consistency": {
+            "type": "string"
+          },
+          "testability": {
+            "type": "string"
+          },
+          "feasibility": {
+            "type": "string"
+          },
+          "atomicity": {
+            "type": "string"
+          },
+          "traceability": {
+            "type": "string"
+          },
+          "correctness": {
+            "type": "string"
+          },
+          "verifiability": {
+            "type": "string"
+          },
+          "defect_notes": {
+            "type": "string"
+          },
+          "suggested_improvement": {
+            "type": "string"
+          },
+          "corrected_requirement": {
+            "type": "string"
+          },
+          "open_questions": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requirement_id",
+          "completeness",
+          "clarity",
+          "unambiguity",
+          "consistency",
+          "testability",
+          "feasibility",
+          "atomicity",
+          "traceability",
+          "correctness",
+          "verifiability",
+          "defect_notes",
+          "suggested_improvement",
+          "corrected_requirement",
+          "open_questions"
+        ]
+      }
+    },
+    "defect_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "defect_id": {
+            "type": "string"
+          },
+          "requirement_id": {
+            "type": "string"
+          },
+          "criterion": {
+            "type": "string"
+          },
+          "defect_type": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "suggested_fix": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "defect_id",
+          "requirement_id",
+          "criterion",
+          "defect_type",
+          "severity",
+          "evidence",
+          "explanation",
+          "suggested_fix"
+        ]
+      }
+    },
+    "document_level_issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "issue_id": {
+            "type": "string"
+          },
+          "issue": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string"
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "suggested_fix": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue_id",
+          "issue",
+          "category",
+          "severity",
+          "explanation",
+          "suggested_fix"
+        ]
+      }
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "prd_quality_score": {
+          "type": "number"
+        },
+        "quality_category": {
+          "type": "string"
+        },
+        "development_readiness": {
+          "type": "string"
+        },
+        "overall_judgment": {
+          "type": "string"
+        },
+        "key_strengths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "major_weaknesses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recommended_next_steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "prd_quality_score",
+        "quality_category",
+        "development_readiness",
+        "overall_judgment",
+        "key_strengths",
+        "major_weaknesses",
+        "recommended_next_steps"
+      ]
+    }
+  },
+  "required": [
+    "document_name",
+    "total_requirements",
+    "total_defects",
+    "requirement_inspection",
+    "defect_log",
+    "document_level_issues",
+    "summary"
+  ]
+}
