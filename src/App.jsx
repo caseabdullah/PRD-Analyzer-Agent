@@ -72,7 +72,7 @@ async function run(e) {
     <div className="page">
       <header className="top">
         <h1>SpecGuard Inspection</h1>
-        <p>Upload a PRD, SRS or vision document and get a requirement quality report.</p>
+        <p>Upload a PRD and get a requirement quality report.</p>
       </header>
 
       <form className="card upload" onSubmit={run}>
