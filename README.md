@@ -82,7 +82,7 @@ PRD-Analyzer/
 └── README.md
 ```
 
-## ⚠️ Limitations
+## 🚀 Recommended Suggestion
 
 AI results should be reviewed by a human. Very large or scanned documents may not process well.
 
@@ -96,7 +96,6 @@ AI results should be reviewed by a human. Very large or scanned documents may no
 ## 👨‍💻 Author
 
 **Abdullah**, Software Engineering Student | MERN Stack Developer
-https://github.com/caseabdullah
 ## 🌐 Portfolio
 https://caseabdullah.github.io/Abdullah-Portfolio/
 
