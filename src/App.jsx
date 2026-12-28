@@ -44,7 +44,19 @@ async function run(e) {
   setResult(null);
 
   try {
-    setResult(await inspectPrd(file));
+    const response = await inspectPrd(file);
+
+    console.log("Webhook Response:", response);
+
+    const payload = Array.isArray(response)
+      ? response[0]?.output
+      : response?.output ?? response;
+
+    if (!payload || typeof payload !== 'object') {
+      throw new Error('Invalid response received from n8n.');
+    }
+
+    setResult(payload);
     setStatus('done');
 
   } catch (err) {
@@ -67,7 +79,7 @@ async function run(e) {
         <label className="drop">
           <input
             type="file"
-            accept=".pdf,.docx,.txt,.md"
+            accept=".pdf,.doc,.docx,.txt,.md"
             onChange={(e) => setFile(e.target.files?.[0] ?? null)}
           />
           <span>{file ? file.name : 'Choose a document'}</span>

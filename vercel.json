@@ -1,5 +1,0 @@
-{
-  "functions": {
-    "api/inspect.js": { "includeFiles": "{skill.md,outputParser.json}" }
-  }
-}
